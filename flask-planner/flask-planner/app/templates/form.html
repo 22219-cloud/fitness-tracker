@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ 'Edit' if assignment else 'New' }} Assignment</h2>
+<form method="post" action="{{ action }}" class="card">
+  <label>Title<input type="text" name="title" required value="{{ assignment.title if assignment else '' }}"></label>
+  <label>Subject<input type="text" name="subject" required value="{{ assignment.subject if assignment else '' }}"></label>
+  <label>Due date<input type="date" name="due_date" required value="{{ assignment.due_date if assignment else '' }}"></label>
+  <label>Estimated hours<input type="number" step="0.5" min="0" name="estimated_hours" value="{{ assignment.estimated_hours if assignment else 1 }}"></label>
+  <label>Status
+    <select name="status">
+      <option value="Pending" {% if assignment and assignment.status == 'Pending' %}selected{% endif %}>Pending</option>
+      <option value="Completed" {% if assignment and assignment.status == 'Completed' %}selected{% endif %}>Completed</option>
+    </select>
+  </label>
+  <div class="row">
+    <button class="btn primary" type="submit">Save</button>
+    <a class="btn ghost" href="{{ url_for('index') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

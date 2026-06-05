@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; margin: 0; background: #f5f7fb; color: #1f2937; }
+header { display:flex; align-items:center; justify-content:space-between; padding:1rem 2rem; background:#4f46e5; color:#fff; }
+header h1 a { color:#fff; text-decoration:none; font-size:1.25rem; }
+main { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+.btn { display:inline-block; padding:.5rem .9rem; border-radius:6px; border:1px solid #d1d5db; background:#fff; color:#111; cursor:pointer; text-decoration:none; font-size:.9rem; }
+.btn.primary { background:#4f46e5; color:#fff; border-color:#4f46e5; }
+.btn.ghost { background:transparent; }
+.btn.small { padding:.25rem .5rem; font-size:.8rem; }
+.btn.danger { background:#dc2626; color:#fff; border-color:#dc2626; }
+.filters { display:flex; gap:.5rem; margin-bottom:1rem; flex-wrap:wrap; }
+.filters input, .filters select { padding:.5rem; border:1px solid #d1d5db; border-radius:6px; }
+table { width:100%; border-collapse:collapse; background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+th, td { padding:.75rem; text-align:left; border-bottom:1px solid #eef0f4; }
+tr.done td { color:#9ca3af; text-decoration: line-through; }
+.badge { padding:.15rem .5rem; border-radius:999px; font-size:.75rem; }
+.badge.pending { background:#fef3c7; color:#92400e; }
+.badge.completed { background:#dcfce7; color:#166534; }
+.actions { display:flex; gap:.25rem; }
+.actions form { display:inline; }
+.card { background:#fff; padding:1.5rem; border-radius:8px; display:flex; flex-direction:column; gap:.75rem; max-width:480px; }
+.card label { display:flex; flex-direction:column; gap:.25rem; font-size:.9rem; }
+.card input, .card select { padding:.5rem; border:1px solid #d1d5db; border-radius:6px; }
+.row { display:flex; gap:.5rem; margin-top:.5rem; }
+.flash { padding:.75rem 1rem; border-radius:6px; margin-bottom:1rem; }
+.flash.success { background:#dcfce7; color:#166534; }
+.flash.error { background:#fee2e2; color:#991b1b; }
+.empty { text-align:center; color:#6b7280; padding:2rem; }

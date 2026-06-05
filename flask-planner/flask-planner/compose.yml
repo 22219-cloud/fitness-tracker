@@ -1,0 +1,43 @@
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: planner
+      MYSQL_USER: planner
+      MYSQL_PASSWORD: plannerpass
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - plannernet
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpass"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: ./app
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      MYSQL_HOST: db
+      MYSQL_PORT: "3306"
+      MYSQL_DATABASE: planner
+      MYSQL_USER: planner
+      MYSQL_PASSWORD: plannerpass
+      FLASK_SECRET: change-me
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - plannernet
+
+volumes:
+  db_data:
+
+networks:
+  plannernet:
+    driver: bridge
